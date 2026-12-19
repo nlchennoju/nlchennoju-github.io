@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCB Design | Nilesh</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <script type="module"
+        src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
+    </script>
+
+    <style>
+        .pcb-page {
+            max-width: 1050px;
+            margin: auto;
+            padding: 64px 6%;
+        }
+
+        .pcb-page h1 {
+            margin-bottom: 16px;
+            font-size: clamp(36px, 6vw, 60px);
+            line-height: 1.1;
+        }
+
+        .pcb-page h2 {
+            margin: 32px 0 10px;
+        }
+
+        .pcb-description,
+        .pcb-page figcaption {
+            max-width: 70ch;
+            color: var(--muted, #9aaabd);
+        }
+
+        .pcb-page figure {
+            margin: 32px 0;
+        }
+
+        .pcb-viewer {
+            display: block;
+            width: 100%;
+            height: clamp(300px, 55vw, 520px);
+            background: #101f34;
+            border: 1px solid #29405c;
+            border-radius: 12px;
+        }
+
+        .pcb-page figcaption {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="../index.html" class="logo">Nilesh<span>.</span></a>
+        <nav aria-label="Main navigation">
+            <a href="../index.html#projects">Back to Projects</a>
+        </nav>
+    </header>
+
+    <main class="pcb-page">
+        <p class="eyebrow">Electronics Project</p>
+        <h1>Pressure Sensor Interface PCB</h1>
+
+        <p class="pcb-description">
+            I designed this printed circuit board in EasyEDA to interface
+            with front and rear pressure sensor signals. The main connector
+            brings together both sensor signals, regulated 5 V power, ground,
+            and a CAN bus connection.
+        </p>
+
+        <figure>
+            <model-viewer
+                class="pcb-viewer"
+                src="./pcb.glb"
+                alt="Interactive 3D model of the pressure sensor interface PCB"
+                camera-controls
+                touch-action="pan-y">
+            </model-viewer>
+            <figcaption>Drag to rotate. Scroll or pinch to zoom.</figcaption>
+        </figure>
+
+        <section>
+            <h2>Design and Layout</h2>
+            <p class="pcb-description">
+                I placed the components and connector, routed the traces,
+                and used vias to make connections between layers. I used
+                EasyEDA’s 3D view to inspect the component placement and
+                see how the connectors and mounting holes fit on the board.
+            </p>
+        </section>
+    </main>
+</body>
+</html>
