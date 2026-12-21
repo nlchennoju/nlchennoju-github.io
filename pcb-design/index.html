@@ -87,9 +87,17 @@
          <section>
             <h2>Schematic</h2>
             <p class="pcb-description">
-                The schematic shows how the front and rear pressure sensor
-                signals connect to the board. It also shows the main
-                connector’s regulated 5 V, ground, CAN-H, and CAN-L pins.
+                I designed this board to read front and rear pressure sensors. Each
+                sensor signal passes through a resistor divider that reduces its
+                voltage and a filter that helps reduce noise before it reaches the
+                Teensy 4.0’s analog inputs.
+            </p>
+
+            <p class="pcb-description">
+                A CAN transceiver connects the Teensy to the CAN bus. A jumper enables
+                the 120 Ω termination resistor when the board is at the end of the bus.
+                The schematic also shows the 5 V input protection circuit and the LCD
+                connector for displaying readings.
             </p>
 
             <figure>
