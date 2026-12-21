@@ -7,48 +7,75 @@
 
     <link rel="stylesheet" href="../style.css">
 
-    <script type="module"
+    <script
+        type="module"
         src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
     </script>
 
     <style>
         .pcb-page {
-            max-width: 1050px;
-            margin: auto;
-            padding: 64px 6%;
+            width: min(1080px, 92%);
+            margin: 0 auto;
+            padding: clamp(36px, 6vw, 56px) 0 72px;
         }
 
         .pcb-page h1 {
             margin-bottom: 16px;
-            font-size: clamp(36px, 6vw, 60px);
+            font-size: clamp(32px, 4.6vw, 52px);
             line-height: 1.1;
+            text-wrap: balance;
         }
 
         .pcb-page h2 {
-            margin: 32px 0 10px;
+            margin: 0 0 12px;
+            font-size: clamp(24px, 3vw, 30px);
+            line-height: 1.25;
         }
 
-        .pcb-description,
-        .pcb-page figcaption {
-            max-width: 70ch;
+        .pcb-description {
+            max-width: 72ch;
             color: var(--muted, #9aaabd);
+            line-height: 1.7;
+        }
+
+        .pcb-description + .pcb-description {
+            margin-top: 14px;
+        }
+
+        .pcb-page > section {
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid #29405c;
         }
 
         .pcb-page figure {
-            margin: 32px 0;
+            margin: 24px 0 0;
         }
 
         .pcb-viewer {
             display: block;
             width: 100%;
-            height: clamp(300px, 55vw, 520px);
+            height: clamp(300px, 48vw, 520px);
             background: #101f34;
+            border: 1px solid #29405c;
+            border-radius: 12px;
+        }
+
+        .schematic-link {
+            display: block;
+        }
+
+        .schematic-image {
+            display: block;
+            width: 100%;
+            height: auto;
             border: 1px solid #29405c;
             border-radius: 12px;
         }
 
         .pcb-page figcaption {
             margin-top: 10px;
+            color: var(--muted, #9aaabd);
             font-size: 14px;
         }
     </style>
@@ -83,35 +110,39 @@
             </model-viewer>
             <figcaption>Drag to rotate. Scroll or pinch to zoom.</figcaption>
         </figure>
-        
-         <section>
-            <h2>Schematic</h2>
+
+        <section aria-labelledby="schematic-heading">
+            <h2 id="schematic-heading">Schematic</h2>
+
             <p class="pcb-description">
-                I designed this board to read front and rear pressure sensors. Each
-                sensor signal passes through a resistor divider that reduces its
-                voltage and a filter that helps reduce noise before it reaches the
-                Teensy 4.0’s analog inputs.
+                I designed this board to read front and rear pressure sensors.
+                Each sensor signal passes through a resistor divider that
+                reduces its voltage and a filter that helps reduce noise
+                before it reaches the Teensy 4.0’s analog inputs.
             </p>
 
             <p class="pcb-description">
-                A CAN transceiver connects the Teensy to the CAN bus. A jumper enables
-                the 120 Ω termination resistor when the board is at the end of the bus.
-                The schematic also shows the 5 V input protection circuit and the LCD
-                connector for displaying readings.
+                A CAN transceiver connects the Teensy to the CAN bus. A jumper
+                enables the 120 Ω termination resistor when the board is at
+                the end of the bus. The schematic also shows the 5 V input
+                protection circuit and the LCD connector for displaying readings.
             </p>
 
             <figure>
-            <a href="./schematicpcb.png">
-                <img src="./schematicpcb.png"
-                     alt="Pressure sensor interface PCB schematic"
-                     style="display: block; width: 100%; height: auto;">
-            </a>
+                <a class="schematic-link" href="./schematicpcb.png">
+                    <img
+                        class="schematic-image"
+                        src="./schematicpcb.png"
+                        alt="View the full-size pressure sensor interface PCB schematic"
+                        loading="lazy">
+                </a>
                 <figcaption>Click the schematic to view it at full size.</figcaption>
             </figure>
         </section>
 
-        <section>
-            <h2>Design and Layout</h2>
+        <section aria-labelledby="layout-heading">
+            <h2 id="layout-heading">Design and Layout</h2>
+
             <p class="pcb-description">
                 I placed the components and connector, routed the traces,
                 and used vias to make connections between layers. I used
